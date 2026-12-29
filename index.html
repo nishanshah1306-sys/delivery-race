@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Delivery Kalesh</title>
+  </head>
+  <body>
+    <div id="game-root">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Top HUD -->
+      <div id="hud" class="hidden">
+        <div class="hud-top">
+          <div class="hud-pill status-pill">
+            <span id="status-dot" class="dot dot-yellow"></span>
+            <span id="status-text">GRAB THE PARCEL!</span>
+          </div>
+          <div class="hud-pill timer-pill">
+            <span id="mode-label">RACE</span>
+            <span id="timer-value">00:00</span>
+          </div>
+        </div>
+
+        <div class="hud-left">
+          <div id="leaderboard" class="leaderboard"></div>
+        </div>
+
+        <div class="hud-right">
+          <canvas id="minimap" width="136" height="136"></canvas>
+          <div class="speedometer">
+            <span id="speed-value">0</span>
+            <small>KM/H</small>
+          </div>
+        </div>
+
+        <!-- Bottom bars & Powerup -->
+        <div class="hud-bottom-info">
+          <div class="boost-wrap">
+            <span class="boost-label">RAM / BOOST</span>
+            <div class="boost-bar"><div id="boost-fill" class="boost-fill"></div></div>
+          </div>
+          <div id="powerup-slot" class="powerup-slot empty">
+            <span id="powerup-icon">—</span>
+            <small id="powerup-name">NO ITEM [E]</small>
+          </div>
+        </div>
+
+        <!-- Toast banner -->
+        <div id="toast" class="toast hidden"></div>
+
+        <!-- Mobile touch controls -->
+        <div id="touch-controls" class="touch-controls">
+          <div class="touch-pad touch-left">
+            <button id="btn-left" class="touch-btn" aria-label="Steer Left">◀</button>
+            <button id="btn-right" class="touch-btn" aria-label="Steer Right">▶</button>
+          </div>
+          <div class="touch-pad touch-right">
+            <div class="touch-row">
+              <button id="btn-item" class="touch-btn touch-sm" aria-label="Use Item">⚡</button>
+              <button id="btn-horn" class="touch-btn touch-sm" aria-label="Horn">📯</button>
+              <button id="btn-boost" class="touch-btn touch-accent" aria-label="Boost or Ram">RAM</button>
+            </div>
+            <div class="touch-row">
+              <button id="btn-brake" class="touch-btn touch-sm" aria-label="Brake">BRK</button>
+              <button id="btn-gas" class="touch-btn touch-gas" aria-label="Accelerate">GAS</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-mute" class="mute-btn" title="Toggle Sound">🔊</button>
+      </div>
+
+      <!-- Start Overlay -->
+      <div id="start-screen" class="overlay">
+        <div class="card">
+          <div class="badge">BENGALURU EDITION</div>
+          <h1 class="title">DELIVERY <span>KALESH</span></h1>
+          <p class="subtitle">
+            Grab the shared parcel, dodge chaotic traffic, ram rivals to steal it, and drop it off first!
+          </p>
+
+          <div class="mode-select">
+            <button class="mode-btn active" data-mode="race">
+              <strong>RACE</strong>
+              <small>Deliver 1st</small>
+            </button>
+            <button class="mode-btn" data-mode="deathmatch">
+              <strong>KALESH</strong>
+              <small>Hold longest (75s)</small>
+            </button>
+          </div>
+
+          <button id="btn-play" class="play-btn">RIDE NOW</button>
+
+          <div class="controls-hint">
+            <span><kbd>WASD</kbd> / <kbd>Arrows</kbd> Drive</span>
+            <span><kbd>Space</kbd> Boost / Ram</span>
+            <span><kbd>E</kbd> Use Item</span>
+            <span><kbd>H</kbd> Horn</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- End Overlay -->
+      <div id="end-screen" class="overlay hidden">
+        <div class="card">
+          <div id="end-badge" class="badge">MATCH OVER</div>
+          <h2 id="end-title" class="title">YOU <span>WIN!</span></h2>
+          <p id="end-subtitle" class="subtitle"></p>
+          <div id="end-results" class="end-results"></div>
+          <div class="end-actions">
+            <button id="btn-replay" class="play-btn">PLAY AGAIN</button>
+            <button id="btn-menu" class="secondary-btn">MENU</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
